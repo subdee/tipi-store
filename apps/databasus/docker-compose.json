@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "databasus",
-      "image": "databasus/databasus:v3.75.0",
+      "image": "databasus/databasus:v3.78.0",
       "isMain": true,
       "internalPort": 4005,
       "environment": [
