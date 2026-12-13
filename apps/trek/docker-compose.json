@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "trek",
-      "image": "mauriceboe/trek:5.2.2",
+      "image": "mauriceboe/trek:5.3.0",
       "isMain": true,
       "internalPort": 3000,
       "environment": [
