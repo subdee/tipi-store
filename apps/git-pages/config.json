@@ -1,0 +1,46 @@
+{
+  "name": "git-pages",
+  "id": "git-pages",
+  "available": true,
+  "short_desc": "Static site server that publishes straight from your Git forge",
+  "author": "git-pages",
+  "port": 8196,
+  "categories": [
+    "development",
+    "network"
+  ],
+  "description": "git-pages is a static site server in the style of GitHub Pages or Codeberg Pages. Push to the pages branch of a repository on your Forgejo (or Gitea/Gogs) instance and a webhook publishes it at <user>.<your-pages-domain>/<repo>/. It also serves custom domains, supports uploads from CI, and stores sites deduplicated on disk.",
+  "tipi_version": 1,
+  "version": "0.10.2",
+  "source": "https://codeberg.org/git-pages/git-pages",
+  "website": "https://git-pages.org",
+  "exposable": true,
+  "force_expose": true,
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1797867194528,
+  "updated_at": 1797867194528,
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "type": "url",
+      "label": "Forge URL",
+      "hint": "Base URL of your Forgejo/Gitea instance, without a trailing slash, e.g. https://git.example.org. Sites are cloned from <this URL>/<user>/<repo>.git, so it must match the clone URLs your forge shows.",
+      "placeholder": "https://git.example.org",
+      "env_variable": "GIT_PAGES_FORGE_URL",
+      "required": true
+    },
+    {
+      "type": "text",
+      "label": "Custom domains",
+      "hint": "Optional. Extra hostnames to route to git-pages besides <user>.<app domain>, separated by | with no spaces, e.g. blog.example.org|www.example.org. Each one also needs a DNS TXT record; see the app description.",
+      "placeholder": "blog.example.org|www.example.org",
+      "env_variable": "GIT_PAGES_CUSTOM_DOMAINS",
+      "regex": "^[A-Za-z0-9.-]+(\\|[A-Za-z0-9.-]+)*$",
+      "pattern_error": "Use hostnames separated by |, with no spaces or other characters",
+      "required": false
+    }
+  ]
+}

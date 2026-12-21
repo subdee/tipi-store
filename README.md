@@ -11,6 +11,7 @@ This repository is my personal custom app store for [Runtipi](https://runtipi.io
 - [Dawarich](https://github.com/Freika/dawarich) - Self-hosted location history tracker, an alternative to Google Timeline
 - [Endurain](https://docs.endurain.com/) - Self-hosted fitness tracking service
 - [Forgejo](https://forgejo.org) - Lightweight self-hosted software forge: Git hosting, code review, issues and CI
+- [git-pages](https://git-pages.org) - Static site server that publishes straight from your Git forge
 - [openGym](https://gitlab.com/DuarteSantos8/opengym) - Self-hosted gym and body-weight tracker
 - [Papra](https://github.com/papra-hq/papra) - Minimalistic document archiving platform
 - [Securo](https://github.com/securo-finance/securo) - Open-source personal finance manager, self-hosted and privacy-first

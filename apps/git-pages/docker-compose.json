@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json",
+  "services": [
+    {
+      "name": "git-pages",
+      "image": "codeberg.org/git-pages/git-pages:0.10.2",
+      "isMain": true,
+      "internalPort": 3000,
+      "environment": [
+        {
+          "key": "PAGES_SERVER_PAGES",
+          "value": "tcp/:3000"
+        },
+        {
+          "key": "PAGES_SERVER_PROXY",
+          "value": "tcp/127.0.0.1:3001"
+        },
+        {
+          "key": "PAGES_SERVER_METRICS",
+          "value": "-"
+        },
+        {
+          "key": "PAGES_WILDCARD",
+          "value": "[{\"Domain\":\"${APP_DOMAIN}\",\"CloneURL\":\"${GIT_PAGES_FORGE_URL}/<user>/<project>.git\",\"IndexRepo\":\"pages\",\"IndexRepoBranch\":\"pages\",\"Authorization\":\"forgejo\"}]"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data",
+          "containerPath": "/app/data"
+        }
+      ],
+      "extraLabels": {
+        "traefik.http.routers.git-pages-sites.rule": "HostRegexp(`^[a-z0-9-]+\\.${APP_DOMAIN}$$`) || HostRegexp(`^(${GIT_PAGES_CUSTOM_DOMAINS:-custom-domains-disabled})$$`)",
+        "traefik.http.routers.git-pages-sites.entrypoints": "websecure",
+        "traefik.http.routers.git-pages-sites.tls": true
+      },
+      "healthCheck": {
+        "test": "wget -q -O /dev/null http://127.0.0.1:3001/ || exit 1",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "10s"
+      }
+    }
+  ]
+}
