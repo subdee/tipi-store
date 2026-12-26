@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "dawarich",
-      "image": "freikin/dawarich:1.26.1",
+      "image": "freikin/dawarich:1.26.4",
       "isMain": true,
       "internalPort": 3000,
       "entrypoint": [
