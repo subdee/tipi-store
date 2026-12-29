@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "calibre-web-automated",
-      "image": "crocodilestick/calibre-web-automated:v4.0.8",
+      "image": "crocodilestick/calibre-web-automated:v5.0.0",
       "isMain": true,
       "environment": [
         {
