@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "subwave",
-      "image": "ghcr.io/perminder-klair/subwave-aio-heavy:1.40.0",
+      "image": "ghcr.io/perminder-klair/subwave-aio-heavy:1.41.0",
       "isMain": true,
       "internalPort": 80,
       "environment": [
