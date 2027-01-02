@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "web",
-      "image": "flomp/wanderer-web:v0.21.2",
+      "image": "flomp/wanderer-web:v0.22.0",
       "isMain": true,
       "environment": [
         {
@@ -107,7 +107,7 @@
     },
     {
       "name": "db",
-      "image": "flomp/wanderer-db:v0.21.2",
+      "image": "flomp/wanderer-db:v0.22.0",
       "environment": [
         {
           "key": "MEILI_URL",
